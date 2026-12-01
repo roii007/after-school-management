@@ -4,7 +4,7 @@ import { ElMessage } from 'element-plus'
 import { useRouter } from 'vue-router'
 import {
   getSession, getTeacherHome, getTeacherWorks, listStudents, submitWork,
-  auditWork, createComment, getParentHome, parentBind, redeem, listPickup
+  auditWork, createComment, getParentHome, parentBind, redeem, listPickup, logout
 } from '@/api'
 import { img } from '@/api/mockdb'
 
@@ -160,6 +160,12 @@ function fillDemo() {
   bindForm.phone = '13800001111'
 }
 
+async function doLogout() {
+  await logout()
+  ElMessage.success('已退出登录')
+  router.replace('/login')
+}
+
 function openRedeem(p) {
   redeemPrize.value = p
   redeemPickupId.value = 1
@@ -205,7 +211,7 @@ onMounted(async () => {
           <span v-else class="back"></span>
           <span>课后成长</span>
           <el-icon v-if="canEnterAdmin" class="m-actions" @click="router.push('/dashboard')"><Grid /></el-icon>
-          <el-icon v-else class="m-actions" style="visibility: hidden"><Grid /></el-icon>
+          <span v-else class="logout" @click="doLogout">退出</span>
         </div>
         <div v-if="canEnterAdmin" class="seg">
           <button :class="{ on: mode === 'teacher' }" @click="mode = 'teacher'">教师端</button>
@@ -591,6 +597,17 @@ onMounted(async () => {
 }
 
 .m-actions {
+  cursor: pointer;
+}
+
+.logout {
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  padding: 3px 10px;
   cursor: pointer;
 }
 

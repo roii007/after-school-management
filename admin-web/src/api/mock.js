@@ -886,7 +886,17 @@ export function getParentHome(studentNo) {
   }))
   const logs = d.pointLogs.filter((l) => l.studentId === stu.id).slice(-8).reverse()
   const orders = d.orders.filter((o) => o.studentId === stu.id)
-  const courses = d.courses.filter((c) => c.classIds.includes(stu.classId))
+  const courses = d.courses
+    .filter((c) => c.classIds.includes(stu.classId))
+    .map((c) => {
+      const cc = d.courseClasses.find((x) => x.courseId === c.id && x.classId === stu.classId)
+      return {
+        ...c,
+        finished: cc ? cc.finished : 0,
+        classNames: classLabel(d, stu.classId),
+        teacherName: (d.teachers.find((t) => t.id === c.teacherId) || {}).name
+      }
+    })
   return respond({
     student: { ...stu, className: classLabel(d, stu.classId), schoolName: (d.schools.find((x) => x.id === stu.schoolId) || {}).name },
     works,

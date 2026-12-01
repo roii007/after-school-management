@@ -109,6 +109,7 @@ const pickup = ref([])
 const redeemVisible = ref(false)
 const redeemPrize = ref(null)
 const redeemPickupId = ref(1)
+const courseVisible = ref(false)
 
 async function loadParent() {
   if (!bindForm.studentNo) {
@@ -116,6 +117,20 @@ async function loadParent() {
     return
   }
   parent.value = await getParentHome(bindForm.studentNo)
+}
+
+function openCourses() {
+  if (!parent.value || !parent.value.courses.length) {
+    ElMessage.info('暂无在学课程')
+    return
+  }
+  courseVisible.value = true
+}
+
+function courseProgress(c) {
+  const total = Number(c.totalLesson || c.lessonTotal || 0)
+  const finished = Number(c.finished ?? c.finishedLesson ?? 0)
+  return total ? Math.min(100, Math.round((finished / total) * 100)) : 0
 }
 
 async function doBind() {
@@ -192,7 +207,7 @@ onMounted(async () => {
           <el-icon v-if="canEnterAdmin" class="m-actions" @click="router.push('/dashboard')"><Grid /></el-icon>
           <el-icon v-else class="m-actions" style="visibility: hidden"><Grid /></el-icon>
         </div>
-        <div class="seg">
+        <div v-if="canEnterAdmin" class="seg">
           <button :class="{ on: mode === 'teacher' }" @click="mode = 'teacher'">教师端</button>
           <button :class="{ on: mode === 'parent' }" @click="mode = 'parent'">家长端</button>
         </div>
@@ -304,7 +319,7 @@ onMounted(async () => {
               <div><b>{{ parent.stats.works }}</b><span>作品</span></div>
               <div><b>{{ parent.stats.approved }}</b><span>已通过</span></div>
               <div><b>{{ parent.stats.comments }}</b><span>教师点评</span></div>
-              <div><b>{{ parent.courses.length }}</b><span>在学课程</span></div>
+              <div class="stat-link" @click="openCourses"><b>{{ parent.courses.length }}</b><span>在学课程 ›</span></div>
             </div>
           </div>
 
@@ -384,7 +399,7 @@ onMounted(async () => {
         </template>
       </div>
 
-      <div class="tabbar">
+      <div v-if="canEnterAdmin" class="tabbar">
         <div class="tb-item" :class="{ on: mode === 'teacher' }" @click="mode = 'teacher'">
           <el-icon><Notebook /></el-icon><span>教学</span>
         </div>
@@ -479,6 +494,30 @@ onMounted(async () => {
         <el-button @click="redeemVisible = false">取消</el-button>
         <el-button type="primary" @click="doRedeem">提交兑换申请</el-button>
       </template>
+    </el-dialog>
+
+    <!-- 在学课程详情 -->
+    <el-dialog v-model="courseVisible" title="在学课程" width="480px">
+      <div class="course-detail">
+        <div v-for="c in (parent ? parent.courses : [])" :key="c.id" class="cd-item">
+          <div class="cd-cover"><img :src="c.cover" alt="" loading="lazy" /></div>
+          <div class="cd-body">
+            <div class="cd-top">
+              <strong>{{ c.name }}</strong>
+              <el-tag v-if="c.category" size="small" round>{{ c.category }}</el-tag>
+            </div>
+            <span class="muted">
+              {{ c.teacherName ? c.teacherName + ' 老师 · ' : '' }}{{ c.classNames || (parent ? parent.student.className : '') }}
+            </span>
+            <p v-if="c.intro" class="cd-intro">{{ c.intro }}</p>
+            <div class="cd-bar"><i :style="{ width: courseProgress(c) + '%' }"></i></div>
+            <span class="muted">
+              已完成 {{ c.finished ?? c.finishedLesson ?? 0 }} / {{ c.totalLesson || c.lessonTotal || 0 }} 课时 · {{ courseProgress(c) }}%
+            </span>
+          </div>
+        </div>
+        <el-empty v-if="!parent || !parent.courses.length" description="暂无在学课程" :image-size="60" />
+      </div>
     </el-dialog>
   </div>
 </template>
@@ -1320,6 +1359,86 @@ onMounted(async () => {
   margin: 4px 0 0;
   font-size: 12px;
   color: var(--text-sub);
+}
+
+.stat-link {
+  cursor: pointer;
+}
+
+.stat-link span {
+  color: #fff;
+}
+
+.course-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.cd-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: #f8fbff;
+  border: 1px solid #e5edfb;
+  border-radius: 12px;
+}
+
+.cd-cover {
+  width: 92px;
+  height: 70px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #eef2fa;
+}
+
+.cd-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cd-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.cd-top strong {
+  font-size: 14px;
+  color: #1f2d3d;
+}
+
+.cd-intro {
+  margin: 6px 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #5b6b82;
+}
+
+.cd-bar {
+  height: 6px;
+  margin: 8px 0 4px;
+  background: #e3ebf8;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.cd-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #3b6fe0, #6d9bff);
+  border-radius: 99px;
 }
 
 @media (max-width: 560px) {

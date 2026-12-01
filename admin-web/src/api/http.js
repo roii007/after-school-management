@@ -1217,6 +1217,7 @@ export async function getParentHome(studentNo) {
     name: item.courseName,
     cover: item.cover,
     category: categoryText(item.category),
+    intro: item.intro,
     totalLesson: item.totalLesson,
     finished: item.finishedLesson || 0,
     classNames: child.className,

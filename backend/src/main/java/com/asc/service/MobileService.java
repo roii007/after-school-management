@@ -204,6 +204,7 @@ public class MobileService {
             map.put("courseName", course.getCourseName());
             map.put("cover", course.getCover());
             map.put("category", course.getCategory());
+            map.put("intro", course.getIntro());
             map.put("totalLesson", cc.getLessonTotal());
             map.put("finishedLesson", cc.getFinished());
             list.add(map);

@@ -30,16 +30,19 @@ const router = createRouter({
   routes
 })
 
+const ADMIN_ROLES = ['admin', 'academic', 'auditor']
+const MOBILE_ROLES = ['teacher', 'parent']
+
 router.beforeEach((to) => {
   document.title = (to.meta.title ? to.meta.title + ' · ' : '') + '课后服务教学管理平台'
   if (to.meta.public) return true
   const session = getSession()
-  if (!session) return { path: '/login' }
-  // 教师与家长只能使用移动端，禁止进入管理端页面
-  if (['teacher', 'parent'].includes(session.roleCode)) {
-    return { path: '/m' }
-  }
-  return true
+  if (!session || !session.roleCode) return { path: '/login' }
+  // 管理端只允许管理类角色进入；教师、家长固定使用移动端
+  if (ADMIN_ROLES.includes(session.roleCode)) return true
+  if (MOBILE_ROLES.includes(session.roleCode)) return { path: '/m' }
+  // 未知角色（含旧版本残留会话）一律退出登录态
+  return { path: '/login' }
 })
 
 export default router

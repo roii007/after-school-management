@@ -1,0 +1,162 @@
+:root {
+  --brand: #2f62f0;
+  --brand-dark: #1d47c4;
+  --brand-soft: #eaf0ff;
+  --sidebar-bg: #0c1a33;
+  --page-bg: #f3f6fc;
+  --card-bg: #ffffff;
+  --text-main: #17233d;
+  --text-sub: #6b7a99;
+  --line: #e6ebf5;
+  --ok: #12a56d;
+  --warn: #f59e0b;
+  --danger: #e5484d;
+  --radius: 14px;
+
+  --el-color-primary: #2f62f0;
+  --el-color-primary-light-3: #6389f4;
+  --el-color-primary-light-5: #91adf7;
+  --el-color-primary-light-7: #bfcffa;
+  --el-color-primary-light-8: #d6e0fc;
+  --el-color-primary-light-9: #eaf0ff;
+  --el-color-primary-dark-2: #1d47c4;
+  --el-border-radius-base: 8px;
+  --el-font-size-base: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--text-main);
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c8d2e4;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.page {
+  padding: 20px 24px 32px;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.page-head h2 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.page-head p {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgba(23, 35, 61, 0.04);
+}
+
+.card-pad {
+  padding: 18px 20px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.muted {
+  color: var(--text-sub);
+  font-size: 12px;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 12px;
+}
+
+.tag-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.el-table th.el-table__cell {
+  background: #f7f9fe !important;
+  color: #46536e;
+  font-weight: 600;
+}
+
+.el-table {
+  --el-table-border-color: #eef2f9;
+}
+
+.el-dialog {
+  border-radius: 16px;
+}
+
+.el-drawer__header {
+  margin-bottom: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

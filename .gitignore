@@ -1,0 +1,28 @@
+# 依赖与构建产物
+node_modules/
+dist/
+target/
+*.class
+
+# 本地环境变量与密钥，禁止入库
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.yaml
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+
+# 上传文件、导出文件与日志
+uploads/
+logs/
+*.log
+
+# IDE 与系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

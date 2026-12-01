@@ -298,6 +298,7 @@ npm run build    # 产物输出到 dist/
 
 ## 十一、在线演示
 
-- 演示地址：https://37ktuk04k2azwu806er.traesite.cn
-- 部署形态：静态站点（Vue 3 构建产物），数据由前端本地 Mock 层提供，字段与后端资源模型一致。
+- 演示地址：https://roii007.github.io/after-school-management/
+- 部署形态：GitHub Pages（`gh-pages` 分支），Vue 3 构建产物，数据由前端本地 Mock 层提供，字段与后端资源模型一致。
+- 更新方式：在 `admin-web` 执行 `VITE_USE_MOCK=true npm run build`，将 `dist/` 内容发布到 `gh-pages` 分支即可自动更新。
 - 说明：当前部署平台仅支持静态站点与 Node.js 运行时，不提供 Java 运行环境，因此 Spring Boot 服务以源码形式交付（`backend/`），需在具备 JDK 17 + MySQL 8 + Redis 的服务器上按第三节启动；本机未安装 JDK / Maven，后端未做编译验证，首次启动请关注依赖下载与数据源配置。
